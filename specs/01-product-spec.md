@@ -3,12 +3,12 @@
 A no-login responsive web portal lets a motorist select start and destination coordinates and discover active automobile service stations within 5 km of either side of the drivable route.
 ## MVP journeys
 1. User opens portal without authentication.
-2. User enters start/destination coordinates or selects an India sample route.
+2. User searches for start/destination cities or places with Google Places, sees resolved addresses and coordinates, or enters coordinates directly.
 3. System obtains a Google driving route, renders it, and returns corridor-matching stations.
 4. Results show station identity, address, services, hours and perpendicular distance from route, ordered from start toward destination.
 ## Functional requirements
 - FR-01 no authentication or profile storage.
-- FR-02 WGS84 start/end input; India sample shortcuts.
+- FR-02 Google Places search for India cities/locations, resolved WGS84 coordinates, manual coordinate fallback, and India sample shortcuts.
 - FR-03 Google Routes API driving polyline.
 - FR-04 PostGIS `ST_DWithin` search with configurable 5,000 m default.
 - FR-05 active stations only; maximum 200 results.
@@ -21,4 +21,4 @@ A no-login responsive web portal lets a motorist select start and destination co
 - No raw API keys in responses/logs. Parameterized SQL and DTO allow-list validation.
 - Accessible labels, keyboard-operable form, 320 px minimum layout.
 ## Out of scope
-Login, appointments, live technician availability, payments, turn-by-turn navigation, Google Places autocomplete, Redis cache and administration UI.
+Login, appointments, live technician availability, payments, turn-by-turn navigation, Redis cache and administration UI.

@@ -7,5 +7,6 @@
 - AT-06 results are nondecreasing by `progress_fraction`.
 - AT-07 a station at <= 5,000 m is included; > 5,000 m is excluded using a deterministic integration fixture.
 - AT-08 route and markers render when browser key is valid and restricted.
+- AT-11 place search resolves a selected city/location to coordinates, displays the resolved address and coordinates, and submits them to route search.
 - AT-09 `EXPLAIN ANALYZE` confirms GiST index participation for a representative route near 100k synthetic rows.
 - AT-10 API and web images run as non-root where supported; secrets are not baked into the API image.

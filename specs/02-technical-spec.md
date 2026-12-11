@@ -3,7 +3,7 @@
 - React 19 + Vite + Material UI web SPA served by Nginx.
 - NestJS 11 REST API with Swagger, validation, Helmet and CORS.
 - PostgreSQL 16 + PostGIS 3.4 in Docker.
-- Google Routes API v2 `computeRoutes`; Maps JavaScript API for display.
+- Google Routes API v2 `computeRoutes`; Maps JavaScript API, `PlaceAutocompleteElement` and Geocoding API for browser-side location resolution and display.
 ## Contract
 `POST /api/v1/route-search`
 Request: `{origin:{latitude,longitude},destination:{latitude,longitude},corridorMeters?:5000}`.
@@ -17,7 +17,7 @@ Response: route metadata, corridor, count, and ordered station array.
 This avoids constructing a large buffer polygon and gives index-supported candidate filtering.
 ## Security and operations
 - Separate server and browser Google keys. Restrict server key by egress IP/API; browser key by HTTPS referrer/API.
-- Use production secret management instead of `.env`: Azure Key Vault, AWS Secrets Manager or Google Secret Manager.
+- Use production secret management instead of `.env`: Azure Key Vault, AWS Secrets Manager or Google Secret Manager. Browser keys remain restricted to approved referrers and Maps/Places/Geocoding APIs.
 - Add gateway rate limiting for public deployment, e.g. 30 searches/minute/device/IP with bot protection and quota alarms.
 - Add Redis caching before internet scale. Cache a normalized coordinate/geohash pair and corridor for 10-15 minutes; do not cache arbitrary precision coordinates.
 ## Scale evolution

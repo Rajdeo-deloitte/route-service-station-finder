@@ -9,7 +9,7 @@ End-to-end reference project for finding automobile service stations within a 5 
 ## Run
 1. Copy `.env.example` to `.env` (already provided for convenience).
 2. Add `GOOGLE_ROUTES_API_KEY` and `VITE_GOOGLE_MAPS_API_KEY`.
-3. Enable **Routes API**, **Maps JavaScript API**, and billing in the Google Cloud project.
+3. Enable **Routes API**, **Maps JavaScript API**, **Places API**, **Geocoding API**, and billing in the Google Cloud project.
 4. Run: `docker compose up --build`
 5. Open web: http://localhost:8080
 6. Open Swagger: http://localhost:3000/api/docs
@@ -18,7 +18,7 @@ If your environment intercepts outbound HTTPS with a private CA, set
 `NODE_EXTRA_CA_CERTS_HOST` in `.env` to the CA bundle path. The bundle is mounted
 read-only into the API container and remains excluded from source control.
 ## Key restrictions
-Use two keys. Restrict the browser key to your local/production referrers and only Maps JavaScript API. Restrict the server key to Routes API and known egress IPs. `VITE_*` values are visible in browser bundles by design.
+Use two keys. Restrict the browser key to your local/production referrers and Maps JavaScript, Places and Geocoding APIs. Restrict the server key to Routes API and known egress IPs. `VITE_*` values are visible in browser bundles by design.
 ## Useful commands
 - Stop and remove data: `docker compose down -v`
 - Follow logs: `docker compose logs -f`
