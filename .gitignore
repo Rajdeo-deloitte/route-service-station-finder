@@ -1,0 +1,7 @@
+.env
+node_modules/
+dist/
+coverage/
+.local-certs/
+*.log
+.DS_Store

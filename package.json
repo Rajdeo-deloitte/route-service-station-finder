@@ -1,0 +1,17 @@
+{
+  "name": "route-service-station-finder",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "docker compose up --build",
+    "down": "docker compose down -v",
+    "logs": "docker compose logs -f",
+    "test": "npm --workspace apps/api test",
+    "lint": "npm --workspace apps/api run lint && npm --workspace apps/web run lint"
+  },
+  "devDependencies": {
+    "@types/google.maps": "^3.67.1"
+  }
+}

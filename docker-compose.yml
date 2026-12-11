@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-service_finder}
+      POSTGRES_USER: ${POSTGRES_USER:-app_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_locally}
+    ports: ["${POSTGRES_HOST_PORT:-5432}:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/001-init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-app_user} -d ${POSTGRES_DB:-service_finder}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: ./apps/api
+    environment:
+      NODE_ENV: production
+      API_PORT: 3000
+      DATABASE_URL: ${DATABASE_URL:-postgresql://app_user:change_me_locally@db:5432/service_finder}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      GOOGLE_ROUTES_API_KEY: ${GOOGLE_ROUTES_API_KEY:-}
+      NODE_EXTRA_CA_CERTS: /usr/local/share/ca-certificates/local-proxy-ca.pem
+      ROUTE_CORRIDOR_METERS: ${ROUTE_CORRIDOR_METERS:-5000}
+      ROUTE_CACHE_TTL_SECONDS: ${ROUTE_CACHE_TTL_SECONDS:-900}
+    volumes:
+      - "${NODE_EXTRA_CA_CERTS_HOST:-/dev/null}:/usr/local/share/ca-certificates/local-proxy-ca.pem:ro"
+    ports: ["${API_HOST_PORT:-3000}:3000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/v1/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  web:
+    build:
+      context: ./apps/web
+      args:
+        VITE_GOOGLE_MAPS_API_KEY: ${VITE_GOOGLE_MAPS_API_KEY:-}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:3000/api/v1}
+    ports: ["${WEB_HOST_PORT:-8080}:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres_data:

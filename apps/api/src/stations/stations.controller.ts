@@ -1,0 +1,2 @@
+import { Controller, Get } from '@nestjs/common'; import { DatabaseService } from '../database/database.service';
+@Controller('stations') export class StationsController { constructor(private readonly db:DatabaseService){} @Get() async all():Promise<object>{const {rows}=await this.db.query('SELECT id::text,code,name,address,city,state,phone,services,opening_hours,latitude,longitude FROM service_stations WHERE is_active=TRUE ORDER BY state,city,name');return {count:rows.length,stations:rows};} }

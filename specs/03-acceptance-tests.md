@@ -1,0 +1,11 @@
+# Acceptance tests
+- AT-01 `docker compose up --build` makes web available on :8080, API on :3000 and DB healthy.
+- AT-02 health returns HTTP 200 and `{status:"ok"}`.
+- AT-03 invalid latitude, longitude, unknown fields or corridor outside 500-20,000 returns HTTP 400.
+- AT-04 missing Google server key returns HTTP 503 with no secret data.
+- AT-05 Pune to Mumbai returns only active stations within 5,000 m of Google's selected route.
+- AT-06 results are nondecreasing by `progress_fraction`.
+- AT-07 a station at <= 5,000 m is included; > 5,000 m is excluded using a deterministic integration fixture.
+- AT-08 route and markers render when browser key is valid and restricted.
+- AT-09 `EXPLAIN ANALYZE` confirms GiST index participation for a representative route near 100k synthetic rows.
+- AT-10 API and web images run as non-root where supported; secrets are not baked into the API image.

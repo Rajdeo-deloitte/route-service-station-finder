@@ -1,0 +1,2 @@
+import { HttpModule } from '@nestjs/axios'; import { Module } from '@nestjs/common'; import { GoogleRoutesService } from './google-routes.service'; import { RouteSearchController } from './route-search.controller'; import { RouteSearchService } from './route-search.service';
+@Module({imports:[HttpModule],controllers:[RouteSearchController],providers:[GoogleRoutesService,RouteSearchService]}) export class RouteSearchModule {}
