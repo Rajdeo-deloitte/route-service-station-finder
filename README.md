@@ -5,7 +5,8 @@ End-to-end reference project for finding automobile service stations within a 5 
 - NestJS API with validation, Swagger and Google Routes API v2
 - PostgreSQL/PostGIS with GiST index and 15 India test stations
 - Docker Compose one-command startup
-- `AGENTS.md` plus product, technical and acceptance-test specs
+- `AGENTS.md` plus self-contained product, technical, acceptance-test and
+  agent build-guide specs
 ## Run
 1. Copy `.env.example` to `.env` (already provided for convenience).
 2. Add `GOOGLE_ROUTES_API_KEY` and `VITE_GOOGLE_MAPS_API_KEY`.
@@ -13,6 +14,11 @@ End-to-end reference project for finding automobile service stations within a 5 
 4. Run: `docker compose up --build`
 5. Open web: http://localhost:8080
 6. Open Swagger: http://localhost:3000/api/docs
+
+For a fresh implementation or a complete regeneration by an AI agent, read
+[`AGENTS.md`](./AGENTS.md) and the four documents in [`specs/`](./specs/) in
+numeric order. They define the architecture, exact API and database contracts,
+reproducible seed data, build sequence, and acceptance criteria.
 
 If your environment intercepts outbound HTTPS with a private CA, set
 `NODE_EXTRA_CA_CERTS_HOST` in `.env` to the CA bundle path. The bundle is mounted
